@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EDUVERA College of Arts, Science & Technology | Learn With Trust</title>
+  <style>
+    :root {
+      --navy-dark: #071b40;
+      --navy: #0c2c66;
+      --navy-mid: #163f8c;
+      --gold: #dfa024;
+      --gold-light: #f5c35b;
+      --bg-light: #f6f8fc;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-light);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Top Institutional Notice Bar */
+    .top-bar {
+      background: var(--navy-dark);
+      color: #e2e8f0;
+      padding: 8px 24px;
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid rgba(223, 160, 36, 0.3);
+    }
+
+    .top-bar-highlight {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .top-bar-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      margin-left: 16px;
+      font-size: 0.82rem;
+    }
+
+    .top-bar-links a:hover {
+      color: var(--gold-light);
+    }
+
+    /* Main Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 12px rgba(7, 27, 64, 0.06);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-link img {
+      height: 52px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    .brand-text-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--navy-dark);
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--navy-mid);
+      letter-spacing: 0.04em;
+    }
+
+    .brand-tagline {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #b77910;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.93rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--navy-mid);
+    }
+
+    .nav-cta {
+      background: var(--navy);
+      color: #ffffff !important;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .nav-cta:hover {
+      background: var(--navy-mid);
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 60%, var(--navy-mid) 100%);
+      color: #ffffff;
+      padding: 74px 24px;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(223, 160, 36, 0.16);
+      border: 1px solid rgba(245, 195, 91, 0.45);
+      color: var(--gold-light);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      line-height: 1.18;
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+
+    .hero h1 span {
+      color: var(--gold-light);
+    }
+
+    .hero p {
+      color: #dbeafe;
+      font-size: 1.04rem;
+      max-width: 610px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy-dark);
+      padding: 13px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 0.96rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: #ffffff;
+      padding: 13px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      font-size: 0.96rem;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Notice Board Card in Hero */
+    .notice-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      padding: 26px;
+    }
+
+    .notice-card h2 {
+      font-size: 1.12rem;
+      color: var(--gold-light);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .notice-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .notice-list li {
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      padding-left: 14px;
+      border-left: 3px solid var(--gold);
+    }
+
+    .notice-list li span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--gold-light);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    /* Institutional Metrics Strip */
+    .metrics-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 24px;
+    }
+
+    .metrics-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      text-align: center;
+    }
+
+    .metric-item strong {
+      display: block;
+      font-size: 1.85rem;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .metric-item span {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Standard Section */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 40px;
+    }
+
+    .section-kicker {
+      color: #b77910;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      color: var(--navy-dark);
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Filter Pills */
+    .filter-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .filter-pill {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: var(--surface);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-pill.active,
+    .filter-pill:hover {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    /* Degree Programs Grid */
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .program-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .program-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(12, 44, 102, 0.09);
+    }
+
+    .degree-badge {
+      display: inline-block;
+      background: #eef3fc;
+      color: var(--navy);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .program-card h3 {
+      font-size: 1.22rem;
+      color: var(--navy-dark);
+      margin-bottom: 8px;
+    }
+
+    .program-card p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      margin-bottom: 16px;
+    }
+
+    .eligibility-note {
+      font-size: 0.84rem;
+      background: #f8fafc;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border-left: 3px solid var(--gold);
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    .program-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      padding: 10px 0;
+      margin-bottom: 16px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .btn-select {
+      width: 100%;
+      padding: 11px;
+      border-radius: 8px;
+      border: 1.5px solid var(--navy);
+      background: transparent;
+      color: var(--navy);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-select:hover {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    /* Campus & Academic Facilities */
+    .campus-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .campus-box {
+      background: var(--surface);
+      border-top: 4px solid var(--navy);
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .campus-box h3 {
+      font-size: 1.08rem;
+      color: var(--navy-dark);
+      margin-bottom: 8px;
+    }
+
+    .campus-box p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Admissions & AI Counselor Split */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    .panel h3 {
+      font-size: 1.3rem;
+      color: var(--navy-dark);
+      margin-bottom: 8px;
+    }
+
+    .panel .panel-sub {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--navy-dark);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--navy-mid);
+    }
+
+    .ai-output {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 8px;
+      background: #f0f5ff;
+      border: 1px solid #bfdbfe;
+      color: var(--navy-dark);
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy-dark);
+      color: #cbd5e1;
+      padding: 44px 24px 24px;
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .footer-brand img {
+      height: 46px;
+      background: #ffffff;
+      padding: 4px;
+      border-radius: 6px;
+    }
+
+    .footer-col h4 {
+      color: var(--gold-light);
+      font-size: 0.98rem;
+      margin-bottom: 12px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-col a {
+      color: #cbd5e1;
+      text-decoration: none;
+    }
+
+    .footer-col a:hover {
+      color: var(--gold-light);
+    }
+
+    .footer-copy {
+      max-width: 1200px;
+      margin: 18px auto 0;
+      text-align: center;
+      font-size: 0.84rem;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 880px) {
+      .hero-inner,
+      .two-col,
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div><span class="top-bar-highlight">Admissions 2026–27 Open:</span> UG &amp; PG Degree Applications Now Invited</div>
+    <div class="top-bar-links">
+      <a href="#departments">Departments</a>
+      <a href="#campus">Campus Life</a>
+      <a href="#admissions">Admission Cell</a>
+    </div>
+  </div>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand-link">
+        <img src="1000261020.png" alt="EDUVERA College Logo" />
+        <div class="brand-text-wrap">
+          <span class="brand-name">EDUVERA COLLEGE</span>
+          <span class="brand-sub">Of Arts, Science &amp; Technology</span>
+          <span class="brand-tagline">Learn With Trust. Grow With Confidence.</span>
+        </div>
+      </a>
+      <nav>
+        <a href="#departments">Departments</a>
+        <a href="#campus">Campus &amp; Labs</a>
+        <a href="#counselor">AI Stream Advisor</a>
+        <a href="#admissions" class="nav-cta">Apply for Admission</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">Academic Excellence &amp; Career Readiness</div>
+        <h1>Empowering Scholars at <span>EDUVERA College</span></h1>
+        <p>
+          Offering industry-aligned Undergraduate and Postgraduate degree programs backed by modern research laboratories, experienced faculty mentorship, and structured placement training.
+        </p>
+        <div class="hero-actions">
+          <a href="#departments" class="btn-gold">Explore Degree Programs</a>
+          <a href="#admissions" class="btn-ghost">Admission Inquiry</a>
+        </div>
+      </div>
+
+      <div class="notice-card">
+        <h2>Campus Notice Board &amp; Circulars</h2>
+        <ul class="notice-list">
+          <li>
+            <span>ADMISSIONS 2026–27</span>
+            Online registration open for B.Sc., B.Com., BCA, and M.Sc. degree programs.
+          </li>
+          <li>
+            <span>SCHOLARSHIPS &amp; MERIT AID</span>
+            Merit-based fee waivers available for top HSC / +2 achievers and sports quota applicants.
+          </li>
+          <li>
+            <span>PLACEMENT &amp; INTERNSHIP CELL</span>
+            Mandatory final-year industry capstone projects and campus recruitment drives.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="metrics-bar">
+    <div class="metrics-grid">
+      <div class="metric-item">
+        <strong>15+</strong>
+        <span>UG &amp; PG Degree Programs</span>
+      </div>
+      <div class="metric-item">
+        <strong>92%</strong>
+        <span>Placement &amp; Higher Ed Record</span>
+      </div>
+      <div class="metric-item">
+        <strong>40+</strong>
+        <span>Smart Labs &amp; Digital Library</span>
+      </div>
+      <div class="metric-item">
+        <strong>100%</strong>
+        <span>Outcome-Based Curriculum</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="departments" class="section">
+    <div class="section-header">
+      <div class="section-kicker">Academic Departments</div>
+      <h2>Undergraduate &amp; Postgraduate Programs</h2>
+      <p>Filter by degree level to view program highlights, eligibility criteria, and duration.</p>
+    </div>
+
+    <div class="filter-row">
+      <button class="filter-pill active" onclick="filterDegrees('all', this)">All Programs</button>
+      <button class="filter-pill" onclick="filterDegrees('ug', this)">Undergraduate (UG)</button>
+      <button class="filter-pill" onclick="filterDegrees('pg', this)">Postgraduate (PG)</button>
+    </div>
+
+    <div class="programs-grid" id="programsGrid">
+      <article class="program-card" data-level="ug">
+        <div>
+          <span class="degree-badge">Undergraduate (UG)</span>
+          <h3>B.Sc. Computer Science &amp; Data Analytics</h3>
+          <p>Core foundations in programming, database management, data structures, statistics, and applied machine learning.</p>
+          <div class="eligibility-note"><strong>Eligibility:</strong> Pass in 10+2 (HSC) with Mathematics / Computer Science.</div>
+        </div>
+        <div>
+          <div class="program-meta">
+            <span>Duration: 3 Years (6 Semesters)</span>
+            <span>Mode: Full-Time</span>
+          </div>
+          <button class="btn-select" onclick="selectDegree('B.Sc. Computer Science & Data Analytics')">Apply for This Degree</button>
+        </div>
+      </article>
+
+      <article class="program-card" data-level="ug">
+        <div>
+          <span class="degree-badge">Undergraduate (UG)</span>
+          <h3>BCA — Bachelor of Computer Applications</h3>
+          <p>Hands-on software development curriculum covering full-stack web technologies, cloud computing, and mobile app design.</p>
+          <div class="eligibility-note"><strong>Eligibility:</strong> Pass in 10+2 (HSC) from any recognized board.</div>
+        </div>
+        <div>
+          <div class="program-meta">
+            <span>Duration: 3 Years (6 Semesters)</span>
+            <span>Mode: Full-Time</span>
+          </div>
+          <button class="btn-select" onclick="selectDegree('BCA — Bachelor of Computer Applications')">Apply for This Degree</button>
+        </div>
+      </article>
+
+      <article class="program-card" data-level="ug">
+        <div>
+          <span class="degree-badge">Undergraduate (UG)</span>
+          <h3>B.Com. Accounting &amp; FinTech</h3>
+          <p>Combines corporate accounting, taxation, and banking operations with modern financial analytics and ERP tools.</p>
+          <div class="eligibility-note"><strong>Eligibility:</strong> Pass in 10+2 (HSC) in Commerce / Accountancy stream.</div>
+        </div>
+        <div>
+          <div class="program-meta">
+            <span>Duration: 3 Years (6 Semesters)</span>
+            <span>Mode: Full-Time</span>
+          </div>
+          <button class="btn-select" onclick="selectDegree('B.Com. Accounting & FinTech')">Apply for This Degree</button>
+        </div>
+      </article>
+
+      <article class="program-card" data-level="pg">
+        <div>
+          <span class="degree-badge">Postgraduate (PG)</span>
+          <h3>M.Sc. Computer Science &amp; Artificial Intelligence</h3>
+          <p>Advanced specialization in deep learning, natural language processing, big data systems, and academic research thesis.</p>
+          <div class="eligibility-note"><strong>Eligibility:</strong> B.Sc. CS / BCA / B.Sc. IT or equivalent UG degree.</div>
+        </div>
+        <div>
+          <div class="program-meta">
+            <span>Duration: 2 Years (4 Semesters)</span>
+            <span>Mode: Full-Time</span>
+          </div>
+          <button class="btn-select" onclick="selectDegree('M.Sc. Computer Science & Artificial Intelligence')">Apply for This Degr
