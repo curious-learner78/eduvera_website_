@@ -1,2 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EDUVERA University | Global Scholarship, Research &amp; Higher Education</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
 
-            
+  <!-- Top Institutional Strip -->
+  <div class="top-strip">
+    <div class="top-strip-inner">
+      <div><strong>EDUVERA UNIVERSITY</strong> — International Admissions, Research Fellowships &amp; 2027–28 Curriculum Open</div>
+      <div class="top-links">
+        <a href="#about">About &amp; Calendar</a>
+        <a href="#courses">105+ Courses</a>
+        <a href="#research">Research Institutes</a>
+        <a href="#admissions">Admissions</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header>
+    <div class="header-inner">
+      <a href="#" class="brand">
+        <img src="Edu_logo.png" alt="EDUVERA Logo" />
+        <div class="brand-titles">
+          <span class="brand-name">EDUVERA UNIVERSITY</span>
+          <span class="brand-motto">Learn With Trust. Grow With Confidence.</span>
+        </div>
+      </a>
+
+      <nav class="main-nav">
+        <a href="#about">About</a>
+        <a href="#courses">Courses (105+)</a>
+        <a href="#research">Research</a>
+        <a href="#admissions" class="btn-apply-nav">Admissions</a>
+      </nav>
+
+      <button class="menu-toggle" onclick="toggleDrawer()" aria-label="Open Navigation Menu">☰</button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#about" onclick="toggleDrawer()">About EDUVERA &amp; Term Calendar</a>
+      <a href="#courses" onclick="toggleDrawer()">105+ Courses &amp; Doctoral Degrees</a>
+      <a href="#research" onclick="toggleDrawer()">Research Institutes &amp; Grants</a>
+      <a href="#admissions" onclick="toggleDrawer()" style="color: var(--navy); font-weight: 700;">Admissions Inquiry →</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-eyebrow">International Collegiate &amp; Doctoral Institution</span>
+        <h1>Advancing Scholarship, Discovery &amp; <em>Global Leadership</em></h1>
+        <p>
+          EDUVERA brings together over 105 Undergraduate, Postgraduate, Doctoral, and Upcoming degrees across Computing, Medicine, Aviation, Economics, Mathematics, Linguistics, Psychology, and Business.
+        </p>
+        <div class="hero-btns">
+          <a href="#courses" class="btn-primary">Browse 105+ Courses</a>
+          <a href="#research" class="btn-secondary">Explore Research</a>
+        </div>
+      </div>
+
+      <div class="dispatch-box">
+        <h2>Academic Bulletins &amp; Highlights</h2>
+        <ul class="dispatch-items">
+          <li>
+            <span class="tag">Doctoral &amp; Research</span>
+            Ph.D. &amp; D.Phil. admissions open across 18 research tracks with teaching &amp; lab stipends.
+          </li>
+          <li>
+            <span class="tag">Upcoming 2027–28 Cohort</span>
+            New interdisciplinary degrees launching in Quantum FinTech, Computational Linguistics &amp; Climate Policy.
+          </li>
+          <li>
+            <span class="tag">Global Academic Standards</span>
+            Credit-structured semesters, seminar tutorials, capstone dissertations, and international exchange options.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Metrics Strip -->
+  <section class="stats-strip">
+    <div class="stats-inner">
+      <div><span class="stat-num" id="totalCoursesStat">105+</span><span class="stat-label">Academic Courses &amp; Degrees</span></div>
+      <div><span class="stat-num">8</span><span class="stat-label">University Faculties</span></div>
+      <div><span class="stat-num">24</span><span class="stat-label">Research Centers &amp; Labs</span></div>
+      <div><span class="stat-num">4</span><span class="stat-label">Degree Tiers (UG, PG, Ph.D, New)</span></div>
+    </div>
+  </section>
+
+  <!-- About & Interactive Term Calendar -->
+  <section id="about" class="section">
+    <div class="sec-head">
+      <div class="sec-kicker">About the University</div>
+      <h2>Tradition of Inquiry, Architecture of Modernity</h2>
+      <p>Structured around seminar tutorials, quantitative rigor, empirical research, and ethical leadership.</p>
+    </div>
+
+    <div class="split-academic">
+      <div class="paper-card">
+        <h3>Academic Governance &amp; Collegiate Ethos</h3>
+        <p>
+          <strong>EDUVERA University</strong> unites classical academic discipline with contemporary global scholarship. Students learn directly from faculty researchers, clinical and industry practitioners, and seminar mentors across eight specialized faculties.
+        </p>
+        <p>
+          Whether pursuing an undergraduate honors degree, an executive MBA, a clinical health qualification, or a doctoral dissertation, every program emphasizes critical reasoning, primary evidence, and clear communication.
+        </p>
+        <div class="seal-row">
+          <span class="seal-chip">Tutorial &amp; Seminar Model</span>
+          <span class="seal-chip">UG • PG • Doctoral Tracks</span>
+          <span class="seal-chip">Interdisciplinary Research</span>
+          <span class="seal-chip">Global Credit Framework</span>
+        </div>
+      </div>
+
+      <div class="paper-card">
+        <h3>Academic Term Calendar</h3>
+        <div class="term-tabs">
+          <button class="term-btn active" onclick="switchTerm('autumn', this)">Autumn Term</button>
+          <button class="term-btn" onclick="switchTerm('spring', this)">Spring Term</button>
+          <button class="term-btn" onclick="switchTerm('summer', this)">Summer &amp; Doctoral</button>
+        </div>
+        <table class="calendar-table">
+          <thead>
+            <tr>
+              <th>Milestone</th>
+              <th>Schedule</th>
+            </tr>
+          </thead>
+          <tbody id="calendarBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 105+ Courses Catalog -->
+  <section id="courses" class="section" style="padding-top: 12px;">
+    <div class="sec-head">
+      <div class="sec-kicker">Curriculum &amp; Degree Catalog</div>
+      <h2>105+ Courses Across All Disciplines</h2>
+      <p>Filter by track or faculty, search by keyword, and open any course for syllabus modules and career pathways.</p>
+    </div>
+
+    <div class="directory-box">
+      <div class="controls-top">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-box"
+          placeholder="Search courses: Linguistics, Psychology, Medical, Aviation, Economics, Maths, Cyber, Marketing, MBA, Ph.D..."
+          oninput="renderCatalog()"
+        />
+        <select id="facultySelect" class="faculty-select" onchange="renderCatalog()">
+          <option value="all">All 8 Academic Faculties</option>
+          <option value="Computing & Cyber">Computing, AI &amp; Cybersecurity</option>
+          <option value="Business & Economics">Business, MBA, Marketing &amp; Economics</option>
+          <option value="Medical & Health">Medical, Clinical &amp; Life Sciences</option>
+          <option value="Aviation & Engineering">Aviation, Aerospace &amp; Engineering</option>
+          <option value="Mathematical Sciences">Mathematics, Statistics &amp; Quantitative</option>
+          <option value="Psychology & Behavioral">Psychology &amp; Cognitive Sciences</option>
+          <option value="Linguistics & Humanities">Linguistics, Languages &amp; Humanities</option>
+          <option value="Law, Policy & Global">Law, Public Policy &amp; Global Studies</option>
+        </select>
+      </div>
+
+      <div class="controls-bottom">
+        <div class="level-pills">
+          <button class="pill active" onclick="setTrack('all', this)">All Tracks</button>
+          <button class="pill" onclick="setTrack('UG', this)">Undergraduate (UG)</button>
+          <button class="pill" onclick="setTrack('PG', this)">Postgraduate (PG)</button>
+          <button class="pill" onclick="setTrack('Doctoral', this)">Doctoral (Ph.D)</button>
+          <button class="pill" onclick="setTrack('Upcoming', this)">Upcoming Courses</button>
+        </div>
+        <div class="count-badge" id="catalogCount">Loading courses...</div>
+      </div>
+    </div>
+
+    <div class="courses-grid" id="coursesGrid"></div>
+  </section>
+
+  <!-- Research Section -->
+  <section id="research" class="section">
+    <div class="sec-head">
+      <div class="sec-kicker">Research &amp; Discovery</div>
+      <h2>Institutes, Laboratories &amp; Doctoral Fellowships</h2>
+      <p>Select a research division to inspect active laboratories, publications, and scholarly initiatives.</p>
+    </div>
+
+    <div class="research-tabs">
+      <button class="res-tab active" onclick="switchResearch('ai_cyber', this)">AI, Computing &amp; Cyber</button>
+      <button class="res-tab" onclick="switchResearch('econ_biz', this)">Economics, Policy &amp; Markets</button>
+      <button class="res-tab" onclick="switchResearch('med_bio', this)">Medical &amp; Life Sciences</button>
+      <button class="res-tab" onclick="switchResearch('ling_cog', this)">Linguistics, Mind &amp; Aviation</button>
+    </div>
+
+    <div class="research-panel" id="researchPanel">
+      <div>
+        <h3 id="resTitle">Institute for Artificial Intelligence, Systems &amp; Cybersecurity</h3>
+        <p id="resDesc">Investigating adversarial robustness, cryptographic protocols, formal verification, and trustworthy machine learning across high-stakes institutions.</p>
+        <ul class="res-grid-list" id="resList">
+          <li>Zero-Trust &amp; Post-Quantum Cryptography</li>
+          <li>Explainable &amp; Safe ML Systems</li>
+          <li>Distributed Cloud &amp; Edge Architectures</li>
+          <li>Digital Forensics &amp; Threat Modeling</li>
+        </ul>
+      </div>
+      <div class="grant-card">
+        <span class="big" id="resStat">$18M+</span>
+        <p id="resStatText" style="color: #e5e7eb; font-size: 0.88rem; margin: 0;">Annual research grants, doctoral fellowships, and sponsored laboratory initiatives.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admissions Inquiry Section -->
+  <section id="admissions" class="section">
+    <div class="sec-head">
+      <div class="sec-kicker">Office of Admissions</div>
+      <h2>Program Inquiry &amp; Application Desk</h2>
+      <p>Select any of our 105+ courses to request admission requirements, fee details, and scholarship guidelines.</p>
+    </div>
+
+    <div class="admissions-wrap paper-card">
+      <div class="form-grid-2">
+        <div class="field">
+          <label for="appName">Applicant Full Name</label>
+          <input type="text" id="appName" placeholder="Enter your full name" />
+        </div>
+        <div class="field">
+          <label for="appEmail">Email or Mobile Number</label>
+          <input type="text" id="appEmail" placeholder="name@example.com or +91..." />
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="field">
+          <label for="appTrack">Entry Level</label>
+          <select id="appTrack">
+            <option value="Undergraduate (UG)">Undergraduate (UG)</option>
+            <option value="Postgraduate (PG)">Postgraduate (PG)</option>
+            <option value="Doctoral (Ph.D)">Doctoral (Ph.D)</option>
+            <option value="Upcoming Cohort">Upcoming Course Cohort</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="appCourse">Selected Course (All 105+ Included)</label>
+          <select id="appCourse"></select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="appNotes">Academic Background / Research Proposal Note</label>
+        <textarea id="appNotes" rows="3" placeholder="Share your current degree/score or research area of interest..."></textarea>
+      </div>
+
+      <button class="btn-primary" style="width: 100%;" onclick="submitInquiry()">Send Admission Inquiry via WhatsApp</button>
+    </div>
+  </section>
+
+  <!-- Syllabus Detail Modal -->
+  <div class="modal-bg" id="courseModal" onclick="handleModalBg(event)">
+    <div class="modal-box">
+      <button class="modal-x" onclick="closeModal()">×</button>
+      <div class="card-top" style="margin-bottom: 8px;">
+        <span class="badge" id="mBadge">UG</span>
+        <span class="faculty-label" id="mFaculty">Faculty</span>
+      </div>
+      <h3 id="mTitle" style="font-size: 1.35rem; color: var(--navy-deep); margin-bottom: 10px;"></h3>
+      <p id="mDesc" style="font-family: -apple-system, sans-serif; color: var(--muted); font-size: 0.92rem; margin-bottom: 14px;"></p>
+
+      <div style="background: #f8fafc; border-left: 3px solid var(--gold); padding: 12px 14px; border-radius: 6px; margin-bottom: 12px; font-family: -apple-system, sans-serif; font-size: 0.88rem;">
+        <strong style="color: var(--navy-deep); display: block; margin-bottom: 3px;">Core Modules &amp; Seminars:</strong>
+        <span id="mModules"></span>
+      </div>
+
+      <div style="background: #eef3fc; padding: 12px 14px; border-radius: 6px; margin-bottom: 18px; font-family: -apple-system, sans-serif; font-size: 0.88rem;">
+        <strong style="color: var(--navy-deep); display: block; margin-bottom: 3px;">Eligibility &amp; Career / Research Scope:</strong>
+        <span id="mScope" style="color: var(--navy);"></span>
+      </div>
+
+      <button class="btn-primary" style="width: 100%;" id="mApplyBtn">Select Course for Admission Inquiry</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="1000261020.png" alt="EDUVERA Logo" />
+          <div>
+            <div style="color: #ffffff; font-weight: 700; letter-spacing: 0.05em;">EDUVERA UNIVERSITY</div>
+            <div style="font-size: 0.72rem; color: var(--gold-soft); font-weight: 700;">LEARN WITH TRUST. GROW WITH CONFIDENCE.</div>
+          </div>
+        </div>
+        <p style="font-size: 0.85rem; color: #9ca3af; max-width: 360px;">
+          A comprehensive university catalog spanning 105+ degree tracks, doctoral research institutes, and interdisciplinary scholarship.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>University Sections</h4>
+        <ul>
+          <li><a href="#about">About &amp; Term Calendar</a></li>
+          <li><a href="#courses">105+ Courses Directory</a></li>
+          <li><a href="#research">Research Institutes</a></li>
+          <li><a href="#admissions">Admissions Inquiry</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Admissions &amp; Registrar</h4>
+        <ul>
+          <li>Admissions Desk: Mon–Sat, 9:00 AM–5:30 PM</li>
+          <li>Email: admissions@eduvera.edu</li>
+          <li>Helpline: +91 98765 43210</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 EDUVERA University. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+              </html>
+              
